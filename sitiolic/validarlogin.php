@@ -1,0 +1,24 @@
+<?php
+session_start();
+$Usuario=$_POST["Usuario"];
+$Clave=$_POST["Clave"];
+$_SESSION["Usuario"]=$Usuario;
+
+
+$db=mysqli_connect('localhost','root','','sitiobd');
+$sql="SELECT count(*) as cantidad FROM autentifica ";
+$sql.="where usuario='".$Usuario."' and clave='".$Clave."'";
+$resultado=mysqli_query($db,$sql);
+$fila=mysqli_fetch_array($resultado);
+
+echo $fila["cantidad"];
+//echo $Usuario." ".$Clave;
+
+if ($fila["cantidad"]==1)
+{
+	header("Location:index.php");
+	exit;
+}
+header("Location:login.php");
+
+?>
